@@ -32,7 +32,13 @@ final class VoitureController extends AbstractController
     //     ]);
     // }
 
-  
+    /**
+     * Permet de créer une annonce
+     *
+     * @param Request $request
+     * @param EntityManagerInterface $manager
+     * @return Response
+     */
     #[Route("/voitures/new", name: "voitures_create")]
     public function create(Request $request, EntityManagerInterface $manager): Response
     {
@@ -66,7 +72,15 @@ final class VoitureController extends AbstractController
             'myForm' => $form->createView()
         ]);
     }
-
+    /**
+     * * Permet de modifier une annonce
+     * 
+     * @param Voiture $voiture
+     * @param Request $request
+     * @param EntityManagerInterface $manager
+     * @return Response
+     * mais actuellement ne fonctionne pas car j ai pa fini l édit
+     */
     #[Route("/voitures/{slug}/edit", name:"voitures_edit")]
     public function edit(
           #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture,
