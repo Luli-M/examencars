@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une nouvelle annonce{% endblock %}
+
+{% form_theme myForm 'bootstrap_5_layout.html.twig' 'voiture/_collection.html.twig' %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+
+            {# Lien de retour #}
+            <div class="mb-4">
+                <a href="{{ path('voitures_index') }}" class="text-dark text-decoration-none small fw-semibold">
+                    ← Retour aux annonces
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+
+                {# En-tête #}
+                <div class="pb-3 mb-4 border-bottom">
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-1 small fw-semibold mb-2">
+                        Espace  ajouter une annonce
+                    </span>
+                    <h1 class="h3 fw-bold text-dark mb-1">Publier une annonce</h1>
+                   
+                </div>
+
+                {{ form_start(myForm, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    {# Rendu des champs via vos thèmes de formulaire #}
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        {{ form_widget(myForm) }}
+                    </div>
+
+                    {# Actions de soumission #}
+                    <div class="d-flex flex-column flex-sm-row justify-content-end align-items-center gap-2 pt-4 border-top">
+                        <a href="{{ path('voitures_index') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
+                            Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm w-100 w-sm-auto order-1 order-sm-2">
+                            Publier l'annonce
+                        </button>
+                    </div>
+
+                {{ form_end(myForm) }}
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+   
+{% endblock %}

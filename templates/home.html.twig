@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LuliShowroom · Trouvez votre voiture de rêve {% endblock %}
+
+{% block body %}
+{# 1. Bannière Hero d'accueil #}
+<div class="bg-light py-5 mb-5 border-bottom">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-8">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-3">
+                    La référence des Voitures
+                </span>
+                <h1 class="display-4 fw-bold text-dark mb-3">
+                    Bienvenue sur <span class="text-primary">LuliShowroom</span>
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Vous retrouvrez sur ce site les meilleures voitures du marché, sélectionnées avec soin pour vous offrir une expérience de conduite exceptionnelle.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#" class="btn btn-primary btn-lg rounded-pill px-4 py-3 fw-semibold shadow-sm">
+                        Explorer les annonces
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    
+    {# 2. Section : Biens Immobiliers Stars #}
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Nos Voitures stars</h2>
+            <p class="text-muted mb-0">Les voitures les plus appréciées par notre communauté</p>
+        </div>
+        <a href="{{ path('voitures_index') }}" class="text-decoration-none small fw-semibold text-primary">
+            Voir toutes les annonces
+        </a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        {# Carte 1 #}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden ad-card">
+                <div class="position-relative overflow-hidden">
+                    <img src="https://images.pexels.com/photos/24983827/pexels-photo-24983827/free-photo-of-ville-rue-building-batiment.jpeg?h=1000&w=1500&fit=crop "alt="Superbe voiture" class="card-img-top ad-img" style="height: 220px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 m-3 px-3 py-1 bg-dark bg-opacity-75 text-white rounded-pill backdrop-blur">
+                        <span class="fw-bold fs-5">500000000 €</span> 
+                    </div>
+                    <div class="position-absolute top-0 end-0 m-3 px-2 py-1 bg-white shadow-sm rounded-pill small fw-medium text-black">
+                        Trés confortable
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h5 class="card-title fw-bold mb-2">
+                        <a href="#" class="text-dark text-decoration-none">Lamborghini Aventador</a>
+                    </h5>
+                    <p class="card-text text-muted small flex-grow-1 mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                        Très belle voiture.
+                    </p>
+                    
+                </div>
+            </div>
+        </div>
+
+        {# Carte 2 #}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden ad-card">
+                <div class="position-relative overflow-hidden">
+                    <img src="https://bmw.scene7.com/is/image/BMW/gkl_lp_8er-gran-coupe_exterior_0725:3to2?fmt=webp-alpha&wid=1493&fit=constrain%2C1" alt="Superbe voiture2" class="card-img-top ad-img" style="height: 220px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 m-3 px-3 py-1 bg-dark bg-opacity-75 text-white rounded-pill backdrop-blur">
+                        <span class="fw-bold fs-5">6000000 €</span> 
+                    </div>
+                    <div class="position-absolute top-0 end-0 m-3 px-2 py-1 bg-white shadow-sm rounded-pill small fw-medium text-black">
+                        Sportive et élégante
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h5 class="card-title fw-bold mb-2">
+                        <a href="#" class="text-dark text-decoration-none">BMW</a>
+                    </h5>
+                    <p class="card-text text-muted small flex-grow-1 mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                        Voiture de luxe avec un design moderne et des performances exceptionnelles.
+                    </p>
+                    
+                </div>
+            </div>
+        </div>
+
+        {# Carte 3 #}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden ad-card">
+                <div class="position-relative overflow-hidden">
+                    <img src="https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:95d284dd-525d-4c3e-969a-d70fdad25c24/as/1920x1080_RSeGT.jpg" alt="super voiture3" class="card-img-top ad-img" style="height: 220px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 m-3 px-3 py-1 bg-dark bg-opacity-75 text-white rounded-pill backdrop-blur">
+                        <span class="fw-bold fs-5">100000 €</span> 
+                    </div>
+                    <div class="position-absolute top-0 end-0 m-3 px-2 py-1 bg-white shadow-sm rounded-pill small fw-medium text-black">
+                        Très confortable et sportive
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h5 class="card-title fw-bold mb-2">
+                        <a href="#" class="text-dark text-decoration-none">audi</a>
+                    </h5>
+                    <p class="card-text text-muted small flex-grow-1 mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                        Voiture de sport avec un design élégant et des performances exceptionnelles sur la route.
+                    </p>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+       
+    </div>
+
+</div>
+{% endblock %}

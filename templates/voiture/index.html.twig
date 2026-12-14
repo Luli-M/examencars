@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos annonces - Voitures d'exception{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# En-tête de section #}
+    <div class="d-flex justify-content-between align-items-end mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="fw-bold mb-1">Nos voitures</h1>
+            <p class="text-muted mb-0">Découvrez tous nos voitures disponibles.</p>
+        </div>
+        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-6">
+           {{ voitures | length }} {{ voitures | length > 1 ? 'annonces' : "annonce" }}
+        </span>
+    </div>
+
+    {# Grille des annonces #}
+    <div class="row g-4">
+      {% for voiture in voitures %}
+       {% include 'voiture/_voiture.html.twig' %}
+      {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="p-5 bg-light rounded-4 border">
+                    <i class="bi bi-car fs-1 text-muted d-block mb-3"></i>
+                    <h3 class="fw-semibold">Aucune annonce disponible</h3>
+                    <p class="text-muted">Revenez plus tard pour découvrir de nouvelles voitures.</p>
+                </div>
+            </div>
+      {% endfor %}
+    </div>
+</div>
+{% endblock %}

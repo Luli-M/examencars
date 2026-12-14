@@ -1,0 +1,44 @@
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm border-bottom py-3">
+    <div class="container">
+        
+        {# Logo / Brand #}
+        <a class="navbar-brand fw-bold fs-4 text-primary d-flex align-items-center gap-2" href="{{ path('homepage') }}">
+            <i class="bi bi-car"></i>
+        </a>
+
+        {# Bouton Hamburger Mobile #}
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        {# Contenu du menu #}
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            
+            {# Liens de navigation principaux #}
+            {% set currentRoute = app.request.attributes.get('_route') %}
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill fw-medium {{ currentRoute == 'homepage' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}" 
+                       href="{{ path('homepage') }}">
+                        Accueil
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill fw-medium {{ currentRoute starts with 'voitures_' and currentRoute != 'voitures_create' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}" 
+                       href="{{ path('voitures_index') }}">
+                        Nos annonces
+                    </a>
+                </li>
+            </ul>
+
+            
+            {# bouton ajouter une voiture #}
+            <a href="{{ path('voitures_create') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm d-none d-lg-inline-flex">
+                <i class="bi bi-plus-lg me-2"></i> Ajouter une voiture
+            </a>
+            </div>
+
+        </div>
+    </div>
+</nav>

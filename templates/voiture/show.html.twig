@@ -1,0 +1,164 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ voiture.marque.nom }}{{ voiture.modele }}
+{% endblock %}
+
+{% block body %}
+{# 1. Bannière Hero avec image de fond & overlay #}
+<div class="position-relative text-white py-5 mb-5 overflow-hidden" 
+     style="background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.7)), url('{{ voiture.imageCover }}') center/cover no-repeat; min-height: 420px;">
+    
+    <div class="container h-100 d-flex flex-column justify-content-center py-4">
+        
+        {# Badges d'informations rapides #}
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-light bg-opacity-25 backdrop-blur px-3 py-2 rounded-pill fs-6 text-white border bor
+            </span>
+            <span class="badge bg-primary px-3 py-2 rounded-pill fs-6 fw-bold shadow-sm">
+                {{ voiture.prix }} € <span class="fw-normal small">/ voiture </span>
+            </span>
+        </div>
+
+        {# Titre & intro #}
+        <h1 class="display-5 fw-bold mb-3 text-shadow">{{ voiture.marque.nom }}</h1>
+        <h1 class="display-5 fw-bold mb-3 text-shadow">{{ voiture.modele }}</h1>
+        <p class="lead mb-4 col-lg-8 text-light text-opacity-90">{{ voiture.description }}</p>
+        
+
+
+       
+    </div>
+</div>
+
+
+
+{# 2. Contenu principal #}
+<div class="container mb-5">
+    <div class="row g-5">
+        
+        {# Colonne gauche : Description & Carrousel #}
+        <div class="col-lg-8">
+            
+            {# Galerie photos / Carrousel #}
+            {% if voiture.images|length > 0 %}
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+                    <div id="adCarousel" class="carousel slide" data-bs-ride="carousel">
+                        
+                        {# Indicateurs #}
+                        <div class="carousel-indicators">
+                            {% for imageVoiture in voiture.images %}
+                                <button type="button" 
+                                        data-bs-target="#adCarousel" 
+                                        data-bs-slide-to="{{ loop.index0 }}" 
+                                        {% if loop.first %}class="active" aria-current="true"{% endif %} 
+                                        aria-label="Photo {{ loop.index }}">
+                                </button>
+                            {% endfor %}
+                        </div>
+
+                        {# Slides #}
+                        <div class="carousel-inner">
+                            {% for imageVoiture in voiture.images %}
+                                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                    <img src="{{ imageVoiture.url }}" 
+                                         class="d-block w-100" 
+                                         alt="Photo de {{ voiture.modele }}"
+                                         style="height: 480px; object-fit: cover;">
+                                    {% if imageVoiture.caption %}
+                                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 backdrop-blur rounded-3 p-2 px-3 mx-auto" style="max-width: 80%;">
+                                            <p class="mb-0 small">{{ imageVoiture.caption }}</p>
+                                        </div>
+                                    {% endif %}
+                                   
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        {# Contrôles #}
+                        {% if voiture.images|length > 1 %}
+                            <button class="carousel-control-prev" type="button" data-bs-target="#adCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon rounded-circle p-2 bg-dark bg-opacity-25" aria-hidden="true"></span>
+                                <span class="visually-hidden">Précédent</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#adCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon rounded-circle p-2 bg-dark bg-opacity-25" aria-hidden="true"></span>
+                                <span class="visually-hidden">Suivant</span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            {# Présentation #}
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                <h3 class="fw-bold mb-4 pb-2 border-bottom">À propos de cette voiture</h3>
+                <div class="ad-content text-black lh-lg fs-6">
+                    {{ voiture.description | raw | nl2br }}
+                    <br>
+                    <a>Transmission:</a>
+                    {{ voiture.transmission| raw | nl2br }}
+                    <br>
+                    <a>Carburant:</a>
+                    {{ voiture.carburant| raw | nl2br }}
+                    <br>
+                    <a>Nombre de propriétaires:</a>
+                    {{ voiture.nbrProprietaire| raw | nl2br }}
+                    <br>
+                    <a>Cylindrée:</a>
+                    {{ voiture.cylindre| raw | nl2br }}
+                    <br>
+                    <a>Puissance:</a>
+                    {{ voiture.puissance| raw | nl2br }}
+                    <br>
+                    <a>Date de circulation:</a>
+                    {{  voiture.dateCirculation|date('d/m/Y') | raw | nl2br }}
+                    <br>
+                    <a>Options:</a>
+                    {{ voiture.options| raw | nl2br }}
+                </div>
+            </div>
+
+        </div>
+        {# Colonne droite : Widget Réservation  #}
+        <div class="col-lg-4">
+            <div class="position-sticky" style="top: 2rem;">
+                
+                {# Card Réservation #}
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-baseline mb-3">
+                        <div>
+                            <span class="fs-2 fw-bold text-dark">{{ voiture.prix }} €</span>
+                            <span class="text-muted">/ voiture </span>
+                        </div>
+                        
+                    </div>
+
+                    <p class="text-muted text-center small mb-0">Aucun montant ne vous sera débité pour l'instant</p>
+
+                </div>
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-baseline mb-3">
+                        <div>
+                            <span class="fs-2 fw-bold text-dark">{{ voiture.km }} km</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                
+                    <div class="text-muted small lh-base border-top pt-3">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi rem quam quas repellat facilis similique necessitatibus harum praesentium rerum? Necessitatibus laborum reprehenderit soluta recusandae enim nihil in at doloremque dolor.
+                    </div>
+                 
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+
+
