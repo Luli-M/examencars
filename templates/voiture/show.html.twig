@@ -43,13 +43,13 @@
             {# Galerie photos / Carrousel #}
             {% if voiture.images|length > 0 %}
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
-                    <div id="adCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div id="voitureCarousel" class="carousel slide" data-bs-ride="carousel">
                         
                         {# Indicateurs #}
                         <div class="carousel-indicators">
                             {% for imageVoiture in voiture.images %}
                                 <button type="button" 
-                                        data-bs-target="#adCarousel" 
+                                        data-bs-target="#voitureCarousel" 
                                         data-bs-slide-to="{{ loop.index0 }}" 
                                         {% if loop.first %}class="active" aria-current="true"{% endif %} 
                                         aria-label="Photo {{ loop.index }}">
@@ -77,11 +77,11 @@
 
                         {# Contrôles #}
                         {% if voiture.images|length > 1 %}
-                            <button class="carousel-control-prev" type="button" data-bs-target="#adCarousel" data-bs-slide="prev">
+                            <button class="carousel-control-prev" type="button" data-bs-target="#voitureCarousel" data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon rounded-circle p-2 bg-dark bg-opacity-25" aria-hidden="true"></span>
                                 <span class="visually-hidden">Précédent</span>
                             </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#adCarousel" data-bs-slide="next">
+                            <button class="carousel-control-next" type="button" data-bs-target="#voitureCarousel" data-bs-slide="next">
                                 <span class="carousel-control-next-icon rounded-circle p-2 bg-dark bg-opacity-25" aria-hidden="true"></span>
                                 <span class="visually-hidden">Suivant</span>
                             </button>
