@@ -3,8 +3,6 @@
 namespace App\Form;
 
 use App\Entity\ImageVoiture;
-use App\Entity\Voiture;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
@@ -25,10 +23,6 @@ class ImageType extends AbstractType
                 "attr" => [
                     "placeholder" => "Titre de l'image"
                 ]
-            ])
-            ->add('voiture', EntityType::class, [
-                'class' => Voiture::class,
-                'choice_label' => 'id',
             ])
         ;
     }

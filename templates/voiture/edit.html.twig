@@ -3,7 +3,7 @@
 {% block title %}Modifier l'annonce : {{ voiture.modele }}{% endblock %}
 
 {# {% form_theme myForm 'bootstrap_5_layout.html.twig' 'ad/_collection.html.twig' %} #}
-{% form_theme myForm 'ad/_collection.html.twig' %}
+{% form_theme myForm 'bootstrap_5_layout.html.twig' 'voiture/_collection.html.twig' %}
 
 {% block body %}
 <div class="container py-5">
@@ -12,7 +12,7 @@
 
             {# Lien de retour vers la vue détaillée de l'annonce #}
             <div class="mb-4">
-                <a href="{{ path('voitures_show')}}" class="text-dark text-decoration-none small fw-semibold">
+                <a href="{{ path('voitures_show', {slug: voiture.slug})}}" class="text-dark text-decoration-none small fw-semibold">
                     ← Retour à l'annonce
                 </a>
             </div>
@@ -39,7 +39,7 @@
 
                     {# Actions de soumission #}
                     <div class="d-flex flex-column flex-sm-row justify-content-end align-items-center gap-2 pt-4 border-top">
-                        <a href="{{ path('ads_show') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
+                        <a href="{{ path('voitures_show', {slug: voiture.slug}) }}" class="btn btn-outline-dark rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
                             Annuler
                         </a>
                         <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm w-100 w-sm-auto order-1 order-sm-2">
@@ -57,6 +57,5 @@
 {% endblock %}
 
 {% block javascripts %}
-    {# {{ parent() }} #}
-   
+    {{ parent() }}
 {% endblock %}

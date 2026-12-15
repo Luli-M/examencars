@@ -35,7 +35,9 @@ class VoitureType extends AbstractType
             ->add("images", CollectionType::class, [
                 "entry_type" => ImageType::class,
                 "allow_add" => true, // permet d'ajouter des éléments et surtout d'avoir data_prototype comme attribut
-                "allow_delete" => true // permet de supprimer une entrée pour l'édition
+                "allow_delete" => true, // permet de supprimer une entrée pour l'édition
+                "by_reference" => false, // appelle addImage()/removeImage() sur Voiture
+                "label" => false
             ])
         ;
         

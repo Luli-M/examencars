@@ -1,5 +1,5 @@
 {# 1. Bloc conteneur principal de la collection #}
-{% block _annonce_images_widget %}
+{% block _voiture_images_widget %}
     <div class="mb-3">
         <label class="form-label fw-bold text-dark mb-1">Galerie d'images secondaires</label>
         <p class="text-dark small mb-3">Ajoutez des photographies pour valoriser la voiture.</p>
@@ -21,12 +21,12 @@
 {% endblock %}
 
 {# 2. Rendu de chaque ligne d'entrée #}
-{% block _annonce_images_entry_row %}
+{% block _voiture_images_entry_row %}
     {{ form_widget(form) }}
 {% endblock %}
 
 {# 3. Structure d'un item individuel (URL + Légende + Action) #}
-{% block _annonce_images_entry_widget %}
+{% block _voiture_images_entry_widget %}
     <div class="bg-light border rounded-3 p-3 position-relative form-group" id="block_{{ id }}">
         <div class="row g-2 align-items-start">
             
